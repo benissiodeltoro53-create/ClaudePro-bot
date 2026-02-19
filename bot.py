@@ -325,14 +325,15 @@ def keep_alive() -> None:
 
     def self_ping():
         url = os.environ.get("RENDER_EXTERNAL_URL", f"http://localhost:{port}")
+        print(f"Self-ping URL: {url}")
+        import urllib.request
         while True:
-            time.sleep(840)  # каждые 14 минут
+            time.sleep(600)  # каждые 10 минут
             try:
-                import urllib.request
-                urllib.request.urlopen(f"{url}/ping", timeout=10)
+                urllib.request.urlopen(url, timeout=10)
                 print("Self-ping OK")
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"Self-ping FAILED: {e}")
 
     threading.Thread(target=self_ping, daemon=True).start()
     print(f"Keep-alive сервер запущено на порті {port}")
